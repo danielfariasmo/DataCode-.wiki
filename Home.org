@@ -1,0 +1,158 @@
+* Wiki de DataCode
+
+** Visión General
+- Introducción al proyecto DataCode.
+- Descripción del propósito y objetivos.
+- Colaboradores: Daniel F., Ignacio M., Daniel G.
+
+** Clases
+- **GameMaster**: Representa un maestro del juego en el sistema.
+- **Juega**: Representa la participación de un personaje en un juego.
+- **Miembro**: Representa un miembro en el sistema, contiene información sobre los usuarios.
+- **Partida**: Representa una sesión de juego en un juego de rol (RPG).
+- **Personaje**: Representa un personaje en un juego de rol (RPG).
+
+** Documentación de Clases
+
+*** GameMaster
+- Clase que representa un maestro del juego en el sistema.
+- Atributos:
+  - idGameMaster: ID del Game Master.
+  - alias: Alias o nombre del Game Master.
+  - idMiembro: ID del miembro asociado al Game Master.
+- Constructor: Permite crear una instancia de GameMaster.
+- Métodos:
+  - getIdGameMaster(): Obtiene el ID del Game Master.
+  - getAlias(): Obtiene el alias o nombre del Game Master.
+  - getIdMiembro(): Obtiene el ID del miembro asociado al Game Master.
+
+*** Juega
+- Clase que modela la participación de un personaje en una partida de juego.
+- Atributos:
+  - idPersonaje: ID del personaje que participa en la partida.
+  - id_partida: ID de la partida en la que participa el personaje.
+  - descripcion: Descripción de la participación del personaje en la partida.
+  - fuerza, destreza, constitucion, inteligencia, sabiduria, carisma: Atributos relacionados con las características del personaje durante la partida.
+- Constructor: Permite crear una instancia de Juega.
+- Métodos:
+  - Varios getters para obtener los atributos del personaje en la partida.
+
+*** Miembro
+- Clase que representa un miembro en el sistema, contiene información sobre los usuarios.
+- Atributos:
+  - idMiembro: ID del miembro.
+  - nombreApellidos: Nombre y apellidos del miembro.
+  - numeroExpediente: Número de expediente del miembro.
+  - nombreEstudio: Nombre del estudio del miembro.
+  - nombreUsuario: Nombre de usuario del miembro.
+  - claveUsuario: Clave de usuario del miembro.
+  - alias: Alias del miembro.
+- Constructores:
+  - Constructor completo.
+  - Constructor alternativo.
+- Métodos:
+  - esMaster(): Verifica si el miembro es un Game Master.
+  - Varios getters y setters para acceder y modificar los atributos del miembro.
+
+*** Partida
+- Clase que representa una partida en un juego de rol (RPG).
+- Atributos:
+  - idPartida: Identificador único de la partida.
+  - nombre: Nombre de la partida.
+  - diaHora: Fecha y hora de inicio de la partida.
+  - numeroSesion: Número de sesión de la partida.
+  - ambientacion: Ambientación de la partida.
+  - finalizada: Estado de finalización de la partida.
+  - duracionSesion: Duración de sesión de la partida.
+  - idGameMaster: Identificador del Game Master que controla esta partida.
+- Constructores:
+  - Constructor completo.
+  - Constructor alternativo.
+- Métodos:
+  - Varios getters y setters para acceder y modificar los atributos de la partida.
+
+*** Personaje
+- Clase que representa a un personaje en un juego de rol (RPG).
+- Atributos:
+  - idPersonaje: Identificador único del personaje.
+  - nombre: Nombre del personaje.
+  - raza: Raza del personaje.
+  - nivelExperiencia: Nivel de experiencia del personaje.
+  - clase: Clase del personaje.
+  - id_miembro: Identificador del miembro que controla este personaje.
+- Constructores:
+  - Constructor completo.
+  - Constructores alternativos.
+- Métodos:
+  - Varios getters y setters para acceder y modificar los atributos del personaje.
+
+** Uso
+
+*** GameMaster
+- Crear un Game Master:
+  ```java
+  GameMaster master = new GameMaster(id, alias, idMiembro);
+  ```
+
+- Obtener información del Game Master:
+  ```java
+  int id = master.getIdGameMaster();
+  String alias = master.getAlias();
+  int idMiembro = master.getIdMiembro();
+  ```
+
+*** Juega
+- Crear una participación en una partida:
+  ```java
+  Juega participacion = new Juega(idPersonaje, idPartida, descripcion, fuerza, destreza, constitucion, inteligencia, sabiduria, carisma);
+  ```
+
+- Obtener información de la participación:
+  ```java
+  int idPersonaje = participacion.getIdPersonaje();
+  int idPartida = participacion.getId_partida();
+  String descripcion = participacion.getDescripcion();
+  ```
+
+*** Miembro
+- Verificar si un miembro es Game Master:
+  ```java
+  boolean esMaster = miembro.esMaster();
+  ```
+
+*** Partida
+- Crear una nueva partida:
+  ```java
+  Partida nuevaPartida = new Partida(idPartida, nombre, diaHora, numeroSesion, ambientacion, finalizada, duracionSesion, idGameMaster);
+  ```
+
+- Obtener información de la partida:
+  ```java
+  String nombrePartida = nuevaPartida.getNombre();
+  String diaHoraInicio = nuevaPartida.getDiaHora();
+  ```
+
+*** Personaje
+- Crear un nuevo personaje:
+  ```java
+  Personaje nuevoPersonaje = new Personaje(idPersonaje, nombre, raza, nivelExperiencia, clase, id_miembro);
+  ```
+
+- Obtener información del personaje:
+  ```java
+  String nombrePersonaje = nuevoPersonaje.getNombre();
+  int nivelExp = nuevoPersonaje.getNivelExperiencia();
+  ```
+
+** Directrices de Contribución
+
+- Para contribuir al proyecto, sigue estas directrices:
+  - Clona el repositorio.
+  - Crea una nueva rama para tu función o corrección de bug: `git checkout -b nombre-de-la-rama`.
+  - Haz tus cambios y haz commit: `git commit -m 'Descripción de los cambios'`.
+  - Haz push a la rama: `git push origin nombre-de-la-rama`.
+  - Crea una nueva Pull Request explicando tus cambios.
+
+** Licencia
+
+Este proyecto está bajo la Licencia MIT. Consulta el archivo [LICENSE.md](./LICENSE.md) para más detalles.
